@@ -4,3 +4,13 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
   <img src="assets/header-light.svg" width="100%" alt="Nethmi Athukorala, with lilac butterflies drifting over curling violet vines">
 </picture>
+
+<br><br>
+
+<!-- Contribution streak from https://github.com/DenverCoder1/github-readme-streak-stats, coloured to match the header. -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Nethmi-A&hide_border=false&border_radius=18&background=0E0B14&border=3A2F52&stroke=3A2F52&ring=B9A3E3&fire=C7B8F2&currStreakNum=EFE9F8&sideNums=C7B8F2&currStreakLabel=B9A3E3&sideLabels=A99CC4&dates=8A7FA3">
+    <img src="https://streak-stats.demolab.com?user=Nethmi-A&hide_border=false&border_radius=18&background=FAF7FD&border=DCD0EF&stroke=DCD0EF&ring=8467CF&fire=8467CF&currStreakNum=2D2140&sideNums=6B4FB8&currStreakLabel=6B4FB8&sideLabels=6E6188&dates=8A7FA3" alt="GitHub contribution streak for Nethmi-A">
+  </picture>
+</p>
