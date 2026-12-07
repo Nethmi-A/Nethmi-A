@@ -1,10 +1,10 @@
-"""Generates the SVG artwork for the GitHub profile README ("moonlit lilac garden").
+"""Generates the header artwork for the GitHub profile README ("moonlit lilac garden").
 
-Every image is written twice, assets/<name>-dark.svg and assets/<name>-light.svg; the README
+It is written twice, assets/header-dark.svg and assets/header-light.svg; the README
 picks one with <picture> to match the viewer's GitHub theme.
 
 Run:  python make_profile.py
-Edit NAME, TAGLINE and STACK below and re-run to change the content.
+Edit NAME below and re-run to change the name.
 """
 
 import math
@@ -13,27 +13,17 @@ import random
 from xml.sax.saxutils import escape
 
 NAME = "Nethmi Athukorala"
-TAGLINE = "software engineer  ·  full-stack & ai"
-STACK = [
-    ("front-end", ["React", "Next.js", "TypeScript", "Tailwind CSS"]),
-    ("back-end", ["Python", "FastAPI", "Node.js", "SQLite"]),
-    ("ai", ["OpenAI API", "Gemini", "Claude", "AI agents"]),
-    ("cloud & tools", ["AWS Lambda", "Google Apps Script", "Stripe", "Twilio", "Git"]),
-]
-FOOTER = "thank you for wandering through my garden"
 
 THEMES = {
     "dark": {
-        "bg": "#0e0b14", "panel": "#16111f", "line": "#3a2f52", "ink": "#efe9f8",
-        "muted": "#a99cc4", "chip": "#221a31", "chip_ink": "#d9cef0",
+        "bg": "#0e0b14", "line": "#3a2f52", "ink": "#efe9f8",
         "glow": "#b9a3e3", "glow_opacity": 0.16, "leaf": "#5f8a6a", "stem": "#4c7357",
         "violet": "#9a83e0", "violet_light": "#c7b8f2", "outline": "#2c2244",
         "wing": ("#5e479c", "#a48ddb", "#e2d8f7"), "spot": "#fbf3dc", "body": "#241b33",
         "mote": "#f4ecff",
     },
     "light": {
-        "bg": "#faf7fd", "panel": "#f3edfb", "line": "#dcd0ef", "ink": "#2d2140",
-        "muted": "#6e6188", "chip": "#ebe2f8", "chip_ink": "#4a3a6b",
+        "bg": "#faf7fd", "line": "#dcd0ef", "ink": "#2d2140",
         "glow": "#f2d9a6", "glow_opacity": 0.35, "leaf": "#6f9a78", "stem": "#5d8766",
         "violet": "#8467cf", "violet_light": "#b7a4ea", "outline": "#3d2f5e",
         "wing": ("#6c54ad", "#a993dd", "#e6ddf8"), "spot": "#fffaf0", "body": "#2b2238",
@@ -42,7 +32,6 @@ THEMES = {
 }
 
 SERIF = "Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif"
-SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 # Butterfly seen from above, head toward -y, left wings only (the right side is mirrored).
 FOREWING = "M 0 -3 C -9 -26 -38 -42 -50 -33 C -58 -25 -50 -8 -33 0 C -20 5 -7 4 0 2 Z"
@@ -57,8 +46,6 @@ def css(t):
 /* two slow wingbeats, then a glide with the wings open */
 @keyframes flap {{ 0%, 44%, 100% {{ transform: scaleX(1) }} 11% {{ transform: scaleX(0.22) }}
   22% {{ transform: scaleX(1) }} 33% {{ transform: scaleX(0.22) }} }}
-.rest {{ transform-origin: 0 0; animation: rest 6s ease-in-out infinite; }}
-@keyframes rest {{ 0%, 70%, 100% {{ transform: scaleX(1) }} 82% {{ transform: scaleX(0.45) }} }}
 .sway {{ animation: sway 7s ease-in-out infinite; }}
 @keyframes sway {{ 0%, 100% {{ transform: rotate(-1.5deg) }} 50% {{ transform: rotate(1.5deg) }} }}
 .twinkle {{ animation: twinkle 4s ease-in-out infinite; }}
@@ -82,7 +69,7 @@ def defs(t):
 </defs>"""
 
 
-def butterfly(t, cls="flap", delay=0.0, speed=4.2):
+def butterfly(t, delay=0.0, speed=4.2):
     """A butterfly centred on its body, head toward -y."""
     spots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{t["spot"]}" opacity="0.92"/>' for x, y, r in SPOTS)
     wing = (f'<path d="{HINDWING}" fill="url(#wing)" stroke="{t["outline"]}" stroke-width="1.4" stroke-linejoin="round"/>'
@@ -91,8 +78,8 @@ def butterfly(t, cls="flap", delay=0.0, speed=4.2):
     timing = f'style="animation-duration:{speed}s;animation-delay:-{delay}s"'
     antenna = (f'<path d="M -1 -9 C -3 -20 -9 -27 -14 -28" stroke="{t["body"]}" stroke-width="1.2" fill="none"/>'
                f'<circle cx="-14" cy="-28" r="1.8" fill="{t["body"]}"/>')
-    return (f'<g class="{cls}" {timing}>{wing}</g>'
-            f'<g transform="scale(-1,1)"><g class="{cls}" {timing}>{wing}</g>{antenna}</g>{antenna}'
+    return (f'<g class="flap" {timing}>{wing}</g>'
+            f'<g transform="scale(-1,1)"><g class="flap" {timing}>{wing}</g>{antenna}</g>{antenna}'
             f'<ellipse cx="0" cy="8" rx="2.6" ry="14" fill="{t["body"]}"/>'
             f'<circle cx="0" cy="-7" r="3.4" fill="{t["body"]}"/>')
 
@@ -165,75 +152,20 @@ def header(t, dark):
 {vine(t)}
 {vine(t, flip=True)}
 <g class="rise">
-<text x="600" y="170" text-anchor="middle" font-family="{SERIF}" font-style="italic" font-size="66" fill="{t['ink']}">{escape(NAME)}</text>
-<text x="600" y="218" text-anchor="middle" font-family="{SANS}" font-size="14" letter-spacing="7" fill="{t['muted']}">{escape(TAGLINE.upper())}</text>
-<path d="M 520 250 H 585 M 615 250 H 680" stroke="{t['line']}" stroke-width="1.2"/>
-{violet(t, 600, 250, 7)}
+<text x="600" y="190" text-anchor="middle" font-family="{SERIF}" font-style="italic" font-size="72" fill="{t['ink']}">{escape(NAME)}</text>
+<path d="M 520 232 H 585 M 615 232 H 680" stroke="{t['line']}" stroke-width="1.2"/>
+{violet(t, 600, 232, 7)}
 </g>
 {''.join(flying(t, *f) for f in flights)}"""
-    return svg(t, w, h, body, f"{NAME}: {TAGLINE}")
-
-
-def divider(t, title):
-    w, h = 1200, 70
-    body = f"""<path d="M 120 40 C 360 22, 480 52, 600 38 S 840 24, 1080 40" stroke="{t['line']}" stroke-width="1.4" fill="none"/>
-{leaf(t, 560, 36, -20, 0.8)}{leaf(t, 642, 33, 25, 0.8)}
-<text x="600" y="24" text-anchor="middle" font-family="{SERIF}" font-style="italic" font-size="28" fill="{t['ink']}">{escape(title)}</text>
-<g transform="translate(1040,30) rotate(-20) scale(0.3)">{butterfly(t, cls="rest")}</g>"""
-    # dividers sit on the page background, so no panel colour
-    return svg(t, w, h, body, title).replace(f'<rect width="{w}" height="{h}" rx="18" fill="{t["bg"]}"/>', "")
-
-
-def chips(t, items, x, y, size=13):
-    out = []
-    for item in items:
-        ch = round(size * 2.1)
-        cw = len(item) * size * 0.56 + size * 2.2
-        out.append(f'<rect x="{x:.0f}" y="{y}" width="{cw:.0f}" height="{ch}" rx="{ch / 2}" fill="{t["chip"]}"/>'
-                   f'<circle cx="{x + size:.0f}" cy="{y + ch / 2}" r="{size / 4.5:.1f}" fill="{t["violet"]}"/>'
-                   f'<text x="{x + size * 1.65:.0f}" y="{y + ch / 2 + size * 0.36:.1f}" font-family="{SANS}" '
-                   f'font-size="{size}" fill="{t["chip_ink"]}">{escape(item)}</text>')
-        x += cw + size * 0.6
-    return "".join(out)
-
-
-def stack(t):
-    w, row = 1200, 66
-    h = row * len(STACK) + 30
-    rows = []
-    for i, (label, items) in enumerate(STACK):
-        y = 22 + i * row
-        rows.append(f'<text x="250" y="{y + 27}" text-anchor="end" font-family="{SERIF}" font-style="italic" '
-                    f'font-size="26" fill="{t["ink"]}">{escape(label)}</text>'
-                    f'{violet(t, 282, y + 19, 7, i * 20)}'
-                    f'{chips(t, items, 310, y, 18)}')
-    body = f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="{t["panel"]}" stroke="{t["line"]}"/>' + "".join(rows)
-    return svg(t, w, h, body, "Tech stack").replace(f'<rect width="{w}" height="{h}" rx="18" fill="{t["bg"]}"/>', "")
-
-
-def footer(t):
-    w, h = 1200, 140
-    body = f"""<circle cx="600" cy="140" r="220" fill="url(#glow)"/>
-<text x="600" y="78" text-anchor="middle" font-family="{SERIF}" font-style="italic" font-size="28" fill="{t['muted']}">{escape(FOOTER)}</text>
-{violet(t, 285, 69, 8)}{violet(t, 915, 69, 8, 30)}
-{flying(t, "M 300 120 C 420 40, 520 130, 600 100 S 760 30, 900 110 S 700 160, 300 120", 26, 0, 0.4, 4.4, 0)}"""
-    return svg(t, w, h, body, FOOTER)
+    return svg(t, w, h, body, NAME)
 
 
 def main():
     os.makedirs("assets", exist_ok=True)
     for theme, t in THEMES.items():
-        files = {
-            "header": header(t, theme == "dark"),
-            "about": divider(t, "a little about me"),
-            "garden": divider(t, "my toolkit"),
-            "stack": stack(t),
-            "footer": footer(t),
-        }
-        for name, content in files.items():
-            with open(f"assets/{name}-{theme}.svg", "w", encoding="utf-8") as f:
-                f.write(content)
-    print(f"wrote {len(files) * 2} files to assets/")
+        with open(f"assets/header-{theme}.svg", "w", encoding="utf-8") as f:
+            f.write(header(t, theme == "dark"))
+    print("wrote assets/header-dark.svg and assets/header-light.svg")
 
 
 if __name__ == "__main__":
